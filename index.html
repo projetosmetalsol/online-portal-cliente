@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SolarPlus Energia — Sustentabilidade que gera economia</title>
+  <meta name="description" content="Projeto, venda e instalação de sistemas de energia solar fotovoltaica para residências e empresas. Solicite um orçamento gratuito." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1021;           /* cor de fundo escura elegante */
+      --card:#111633;         /* cor dos cards */
+      --accent:#22d3ee;       /* ciano */
+      --accent-2:#a78bfa;     /* roxo claro */
+      --text:#e5e7eb;         /* cinza muito claro */
+      --muted:#9ca3af;
+      --success:#10b981;
+      --danger:#ef4444;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#090e1b);color:var(--text)}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1140px;margin:0 auto;padding:0 20px}
+    .nav{position:sticky;top:0;background:rgba(11,16,33,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:var(--shadow)}
+    .brand b{letter-spacing:.3px}
+    .cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b1021;padding:12px 18px;border-radius:999px;font-weight:700;box-shadow:var(--shadow)}
+    .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding:64px 0}
+    .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0 0 14px}
+    .hero p{color:var(--muted);font-size:18px;margin:0 0 22px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+    .pill{display:inline-block;border:1px solid rgba(255,255,255,.18);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:12px}
+    .features h3{margin:8px 0}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35);color:#8bf5ff;padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px}
+    .section{padding:48px 0}
+    .section h2{font-size:clamp(22px,4vw,32px);margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .list{display:grid;gap:10px}
+    .list li{display:flex;gap:10px;align-items:flex-start}
+    .list .dot{width:12px;height:12px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));margin-top:6px}
+    .price{font-size:30px;font-weight:800}
+    .footer{border-top:1px solid rgba(255,255,255,.06);padding:26px 0;color:var(--muted);font-size:14px}
+    .footer .grid{align-items:center}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);margin:24px 0}
+    .input, .select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#081024;font-weight:800;cursor:pointer}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+    .kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px;text-align:center}
+    .kpi b{font-size:22px}
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+  </style>
+  <!-- Estrutura de dados: personalize com a SUA empresa -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SolarPlus Energia",
+    "url": "https://www.seudominio.com.br",
+    "logo": "https://www.seudominio.com.br/logo.png",
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "telephone": "+55-31-0000-0000",
+      "contactType": "customer service",
+      "areaServed": "BR",
+      "availableLanguage": ["Portuguese", "English"]
+    }],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "SEU ENDEREÇO AQUI",
+      "addressLocality": "Sua Cidade",
+      "addressRegion": "UF",
+      "postalCode": "00000-000",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <b>SolarPlus Energia</b>
+      </div>
+      <nav class="stack">
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a href="#contato" class="cta">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">💡 Energia solar acessível</span>
+        <h1>Instalação fotovoltaica que <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">corta sua conta</span> e valoriza seu imóvel</h1>
+        <p>Projetamos e instalamos sistemas sob medida para residências, comércios e indústrias. Equipe certificada, componentes premium e acompanhamento de ponta a ponta.</p>
+        <div class="stack">
+          <a class="cta" href="#contato">Quero um orçamento</a>
+          <a class="btn" href="#como-funciona">Como funciona</a>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b>–95%</b><div class="muted">na conta de luz</div></div>
+          <div class="kpi"><b>25 anos</b><div class="muted">de vida útil</div></div>
+          <div class="kpi"><b>7 dias</b><div class="muted">pra instalar</div></div>
+          <div class="kpi"><b>R$ 0</b><div class="muted">de entrada (financiável)</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="pill">Simulação rápida</div>
+        <h3 style="margin:10px 0">Descubra quanto você economiza</h3>
+        <form onsubmit="event.preventDefault();document.getElementById('lead-ok').style.display='block'">
+          <div class="grid">
+            <input class="input" type="text" placeholder="Seu nome" required>
+            <input class="input" type="email" placeholder="Seu e-mail" required>
+            <input class="input" type="tel" placeholder="WhatsApp" required>
+            <select class="select" required>
+              <option value="">Tipo de imóvel</option>
+              <option>Residencial</option>
+              <option>Comercial</option>
+              <option>Industrial</option>
+              <option>Rural</option>
+            </select>
+            <input class="input" type="number" placeholder="Conta de luz (R$)" min="0" step="50" required>
+          </div>
+          <div class="divider"></div>
+          <button class="btn" type="submit">Calcular economia →</button>
+          <p id="lead-ok" class="muted" style="display:none;margin-top:10px">Obrigado! Em breve entraremos em contato com sua simulação.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <h2>Serviços</h2>
+      <p class="muted">Do projeto à homologação na distribuidora, entregamos tudo pronto.</p>
+      <div class="grid grid-3 features">
+        <div class="card">
+          <h3>Projeto & engenharia</h3>
+          <p class="muted">Dimensionamento técnico, string box, inversores, sombreamento e layout do telhado/solo.</p>
+        </div>
+        <div class="card">
+          <h3>Instalação</h3>
+          <p class="muted">Equipe treinada, NR10/NR35, cabos e estruturas com garantia.</p>
+        </div>
+        <div class="card">
+          <h3>Homologação</h3>
+          <p class="muted">Documentação e conexão junto à sua distribuidora local.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="section">
+      <h2>Como funciona</h2>
+      <ul class="list">
+        <li><span class="dot"></span><div><b>1. Análise de consumo</b><div class="muted">Recebemos sua conta e avaliamos o melhor sistema pra você.</div></div></li>
+        <li><span class="dot"></span><div><b>2. Proposta e financiamento</b><div class="muted">Opções à vista ou financiadas sem entrada.</div></div></li>
+        <li><span class="dot"></span><div><b>3. Instalação rápida</b><div class="muted">Execução em poucos dias, sem dor de cabeça.</div></div></li>
+        <li><span class="dot"></span><div><b>4. Homologação</b><div class="muted">Ligamos seu sistema à rede e você passa a gerar energia limpa.</div></div></li>
+      </ul>
+    </section>
+
+    <section id="planos" class="section">
+      <h2>Planos sugeridos</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="pill">Residencial</div>
+          <h3>Kit 3 kWp</h3>
+          <p class="muted">Para contas até ~R$ 350/mês</p>
+          <div class="price">R$ 12.990</div>
+        </div>
+        <div class="card">
+          <div class="pill">Comercial</div>
+          <h3>Kit 10 kWp</h3>
+          <p class="muted">Para contas até ~R$ 1.200/mês</p>
+          <div class="price">R$ 39.900</div>
+        </div>
+        <div class="card">
+          <div class="pill">Industrial</div>
+          <h3>Projeto sob medida</h3>
+          <p class="muted">Estudo de viabilidade e ROI</p>
+          <div class="price">Sob consulta</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section">
+      <h2>Contato</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Fale com a gente</h3>
+          <p class="muted">Preencha e retornamos em até 1 dia útil.</p>
+          <form onsubmit="event.preventDefault();alert('Mensagem enviada!');">
+            <div class="grid">
+              <input class="input" placeholder="Nome" required>
+              <input class="input" type="email" placeholder="E-mail" required>
+              <input class="input" type="tel" placeholder="WhatsApp" required>
+              <textarea class="input" placeholder="Como podemos ajudar?" rows="4" required></textarea>
+            </div>
+            <div class="divider"></div>
+            <button class="btn" type="submit">Enviar mensagem</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Dados legais (personalize)</h3>
+          <p class="muted">Substitua pelos dados da SUA empresa. Não utilize dados de terceiros sem autorização.</p>
+          <ul class="list">
+            <li><span class="dot"></span><div><b>Empresa:</b> SolarPlus Energia Ltda</div></li>
+            <li><span class="dot"></span><div><b>CNPJ:</b> 00.000.000/0000-00</div></li>
+            <li><span class="dot"></span><div><b>Endereço:</b> Rua Exemplo, 123 — Bairro — Cidade/UF — 00000-000</div></li>
+            <li><span class="dot"></span><div><b>Telefone:</b> (00) 0000-0000</div></li>
+            <li><span class="dot"></span><div><b>E-mail:</b> contato@seudominio.com.br</div></li>
+            <li><span class="dot"></span><div><b>Horário:</b> Seg–Sex 9h–18h</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="grid grid-2">
+        <div>© <span id="year"></span> SolarPlus Energia — Todos os direitos reservados.</div>
+        <div style="text-align:right">Desenvolvido por Você</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
